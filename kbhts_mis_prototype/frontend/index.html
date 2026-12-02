@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KBHTS MIS — Kampala Builders Hardware & Timber Supplies Ltd</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <section id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-hero">
+        <div class="brand-pill">BNCT 1212 • THREE-TIER MIS PROTOTYPE</div>
+        <h1>Kampala Builders Hardware &amp; Timber Supplies Ltd</h1>
+        <p class="hero-sub">Plot 48, Ndeeba–Masaka Rd, Kampala, Uganda</p>
+        <p class="hero-desc">
+          Integrated Management Information System unifying Point-of-Sale billing, timber &amp; cement yard inventory,
+          contractor credit control, supplier procurement, and multi-level decision analytics.
+        </p>
+        <div class="hero-levels">
+          <div class="level-chip"><strong>Operational</strong><span>POS, Stock &amp; Credit Guard</span></div>
+          <div class="level-chip"><strong>Tactical</strong><span>Auto-Reorder &amp; Aged Debtors</span></div>
+          <div class="level-chip"><strong>Strategic</strong><span>Margins &amp; Branch Expansion</span></div>
+        </div>
+      </div>
+
+      <div class="login-form-pane">
+        <h2>Sign In to KBHTS MIS</h2>
+        <p class="muted">Use your staff or contractor credentials, or click a quick role card below for defense demo.</p>
+        <form id="login-form">
+          <label>Username
+            <input type="text" id="login-username" placeholder="e.g. director, manager, sales, store, contractor" required />
+          </label>
+          <label>Password
+            <input type="password" id="login-password" placeholder="Enter password" required />
+          </label>
+          <div id="login-error" class="alert error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        </form>
+
+        <div class="demo-accounts">
+          <div class="demo-title">One-Click Defense Demo Roles</div>
+          <div class="demo-grid">
+            <button type="button" class="demo-btn" data-user="director" data-pass="Director@2026">
+              <strong>Managing Director</strong><span>Strategic &amp; Full MIS</span>
+            </button>
+            <button type="button" class="demo-btn" data-user="manager" data-pass="Manager@2026">
+              <strong>Operations Manager</strong><span>Tactical PO &amp; Credit</span>
+            </button>
+            <button type="button" class="demo-btn" data-user="sales" data-pass="Sales@2026">
+              <strong>Sales Clerk (POS)</strong><span>Billing &amp; Repayments</span>
+            </button>
+            <button type="button" class="demo-btn" data-user="store" data-pass="Store@2026">
+              <strong>Yard Storekeeper</strong><span>Stock, GRN &amp; Dispatch</span>
+            </button>
+            <button type="button" class="demo-btn" data-user="contractor" data-pass="Client@2026">
+              <strong>Contractor Portal</strong><span>Quotes &amp; Credit Status</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-mark">KB</div>
+        <div>
+          <div class="brand-name">KBHTS MIS</div>
+          <div class="brand-loc">Ndeeba, Kampala</div>
+        </div>
+      </div>
+      <div class="user-card">
+        <div id="user-name" class="user-name">User Name</div>
+        <div id="user-role-badge" class="role-badge">Role</div>
+        <div id="user-dept" class="user-dept">Department</div>
+      </div>
+      <nav id="sidebar-nav" class="nav-list"></nav>
+      <div class="sidebar-footer">
+        <button id="refresh-btn" class="btn btn-outline btn-sm btn-full">Refresh Live Data</button>
+        <button id="logout-btn" class="btn btn-danger-soft btn-sm btn-full">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">MIS Dashboard</h1>
+          <p id="page-subtitle" class="muted">Real-time operational, tactical &amp; strategic visibility</p>
+        </div>
+        <div id="topbar-actions" class="topbar-actions"></div>
+      </header>
+
+      <div id="toast-banner" class="toast hidden"></div>
+      <section id="view-container" class="view-container"></section>
+    </main>
+  </div>
+
+  <!-- MODAL CONTAINER (Invoice Print / Stock Adjust / Payment) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button id="modal-close" class="icon-btn">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
